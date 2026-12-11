@@ -1,0 +1,25 @@
+# Git
+.git
+.gitignore
+
+# Пользовательские данные — монтируются томами, в образ не попадают
+uploads/*
+outputs/*
+!uploads/.gitkeep
+!outputs/.gitkeep
+
+# Артефакты сборки
+bin/
+*.exe
+
+# Инфраструктура и документы, не нужные в образе
+Dockerfile
+.dockerignore
+docker-compose.yml
+Makefile
+.env
+start.bat
+README.md
+подробнее/
+examples/
+*.zip

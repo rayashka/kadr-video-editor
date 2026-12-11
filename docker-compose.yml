@@ -1,0 +1,20 @@
+name: kadr-video-editor
+
+services:
+  app:
+    build: .
+    image: kadr:local
+    container_name: kadr-video-editor
+    # На Linux файлы в ./uploads и ./outputs должны быть доступны контейнеру.
+    # По умолчанию контейнер работает под uid/gid 1000; `make up` подставляет
+    # вашего пользователя автоматически. При прямом запуске docker compose
+    # можно задать их в .env (см. .env.example) или переопределить ключом user:.
+    user: "${DOCKER_UID:-1000}:${DOCKER_GID:-1000}"
+    ports:
+      - "${KADR_PORT:-8080}:8080"
+    environment:
+      KADR_ROOT: /app
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+    restart: unless-stopped
